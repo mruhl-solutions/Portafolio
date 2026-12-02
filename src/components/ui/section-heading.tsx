@@ -6,10 +6,12 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  number,
 }: {
   eyebrow: string;
   title: string;
   description?: string;
+  number?: string;
 }) {
   return (
     <motion.div
@@ -19,11 +21,12 @@ export function SectionHeading({
       transition={{ duration: 0.5 }}
       className="mb-12 max-w-2xl"
     >
-      <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-red-600 dark:text-red-400">
-        <span aria-hidden className="h-px w-4 bg-red-600 dark:bg-red-400" />
+      <span className="inline-flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand-700 dark:text-brand-300">
+        {number ? <span className="text-zinc-400 dark:text-zinc-500">{number}</span> : null}
+        <span aria-hidden className="h-px w-8 bg-brand-400" />
         {eyebrow}
       </span>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+      <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
         {title}
       </h2>
       {description ? (

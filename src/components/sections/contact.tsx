@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { profile } from "@/data/profile";
@@ -17,13 +17,22 @@ export function Contact() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!FORM_ENDPOINT) {
-      setStatus("error");
-      return;
-    }
-
     const form = event.currentTarget;
     const formData = new FormData(form);
+
+    if (!FORM_ENDPOINT) {
+      // Sin endpoint configurado: abrir el cliente de correo con el mensaje armado.
+      const subject = String(formData.get("subject") ?? "");
+      const body = [
+        String(formData.get("message") ?? ""),
+        "",
+        "—",
+        String(formData.get("name") ?? ""),
+        String(formData.get("email") ?? ""),
+      ].join("\n");
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
 
     setStatus("sending");
 
@@ -46,10 +55,11 @@ export function Contact() {
   }
 
   return (
-    <section id="contacto" className="border-y border-zinc-200/70 bg-zinc-50/60 py-24 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/30">
+    <section id="contacto" className="border-t border-brand-100/70 bg-white/50 py-24 dark:border-zinc-800/70 dark:bg-zinc-900/30">
       <Container>
         <SectionHeading
           eyebrow="Contacto"
+          number="04"
           title="Hablemos"
           description="¿Tenés un proyecto en mente? Contame de qué se trata y me pongo en contacto."
         />
@@ -61,24 +71,37 @@ export function Contact() {
                 href={`mailto:${profile.email}`}
                 className="flex items-center gap-3 text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                   <Mail className="h-4 w-4" />
                 </span>
                 {profile.email}
               </a>
-              <p className="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+              <a
+                href={`tel:${profile.phone.replace(/[^+0-9]/g, "")}`}
+                className="flex items-center gap-3 text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                   <Phone className="h-4 w-4" />
                 </span>
                 {profile.phone}
-              </p>
+              </a>
               <p className="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                   <MapPin className="h-4 w-4" />
                 </span>
                 {profile.location}
               </p>
             </div>
+
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-mint-300 bg-mint-100/80 px-5 py-2.5 text-sm font-semibold text-mint-700 transition-colors hover:bg-mint-100 dark:border-mint-500/30 dark:bg-mint-500/10 dark:text-mint-300 dark:hover:bg-mint-500/20"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Escribime por WhatsApp
+            </a>
           </div>
 
           <motion.form
@@ -87,7 +110,7 @@ export function Contact() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.4 }}
             onSubmit={handleSubmit}
-            className="space-y-4 rounded-2xl border border-zinc-200 bg-white/80 p-6 shadow-sm backdrop-blur-sm lg:col-span-3 dark:border-zinc-800 dark:bg-zinc-900/70"
+            className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 lg:col-span-3 dark:border-zinc-800 dark:bg-zinc-900/70"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -102,7 +125,7 @@ export function Contact() {
                   name="name"
                   type="text"
                   required
-                  className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-red-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+                  className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-brand-400 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
                   placeholder="Tu nombre"
                 />
               </div>
@@ -118,7 +141,7 @@ export function Contact() {
                   name="email"
                   type="email"
                   required
-                  className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-red-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+                  className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-brand-400 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
                   placeholder="tu@email.com"
                 />
               </div>
@@ -136,7 +159,7 @@ export function Contact() {
                 name="subject"
                 type="text"
                 required
-                className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-red-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+                className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-brand-400 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
                 placeholder="¿En qué te puedo ayudar?"
               />
             </div>
@@ -153,7 +176,7 @@ export function Contact() {
                 name="message"
                 required
                 rows={5}
-                className="w-full resize-none rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-red-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+                className="w-full resize-none rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none transition-colors focus:border-brand-400 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
                 placeholder="Contame más sobre tu idea o proyecto..."
               />
             </div>
@@ -161,7 +184,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-zinc-900"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "sending" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -177,10 +200,8 @@ export function Contact() {
               </p>
             ) : null}
             {status === "error" ? (
-              <p className="text-sm font-medium text-red-600 dark:text-red-400">
-                {FORM_ENDPOINT
-                  ? "Ocurrió un error al enviar el mensaje. Intentá nuevamente."
-                  : "El formulario todavía no está configurado. Agregá NEXT_PUBLIC_FORM_ENDPOINT en tu archivo .env.local."}
+              <p className="text-sm font-medium text-rose-600 dark:text-rose-400">
+                Ocurrió un error al enviar el mensaje. Intentá nuevamente o escribime a {profile.email}.
               </p>
             ) : null}
           </motion.form>
