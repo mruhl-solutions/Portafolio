@@ -5,6 +5,44 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-serif);
+
+  /* Acento principal: verde salvia profundo */
+  --color-brand-50: #f1f7f4;
+  --color-brand-100: #e0eee8;
+  --color-brand-200: #c3dcd1;
+  --color-brand-300: #9cc4b4;
+  --color-brand-400: #6fa592;
+  --color-brand-500: #4a8a75;
+  --color-brand-600: #2f6f5c;
+  --color-brand-700: #255a4a;
+  --color-brand-800: #1f493d;
+  --color-brand-900: #1a3c33;
+
+  /* Secundario: azul polvo */
+  --color-mint-100: #e4eff7;
+  --color-mint-300: #b3d1e6;
+  --color-mint-500: #5b9ac4;
+  --color-mint-700: #35688c;
+
+  /* Terciario: damasco */
+  --color-peach-100: #fdeee0;
+  --color-peach-300: #f6cfa6;
+  --color-peach-500: #e39a58;
+  --color-peach-700: #a8621f;
+
+  /* Neutros cálidos (reemplazan al gris azulado por defecto) */
+  --color-zinc-50: #faf8f4;
+  --color-zinc-100: #f1eee7;
+  --color-zinc-200: #e4e0d6;
+  --color-zinc-300: #d1ccbf;
+  --color-zinc-400: #a39e91;
+  --color-zinc-500: #7a766b;
+  --color-zinc-600: #5c594f;
+  --color-zinc-700: #44423a;
+  --color-zinc-800: #2b2a25;
+  --color-zinc-900: #1c1b18;
+  --color-zinc-950: #12120f;
 }
 
 html {
@@ -12,13 +50,16 @@ html {
   overflow-x: hidden;
 }
 
-
 body {
   overflow-x: hidden;
 }
 
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
 ::selection {
-  background-color: rgba(220, 38, 38, 0.25);
+  background-color: rgba(74, 138, 117, 0.28);
 }
 
 ::-webkit-scrollbar {
@@ -30,12 +71,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(113, 113, 122, 0.4);
+  background-color: rgba(122, 118, 107, 0.4);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(220, 38, 38, 0.6);
+  background-color: rgba(74, 138, 117, 0.7);
 }
 
 @keyframes marquee {
@@ -48,5 +89,47 @@ body {
 }
 
 .animate-marquee {
-  animation: marquee 32s linear infinite;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-ping-soft {
+  animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-ping-soft {
+    animation: none;
+  }
 }
